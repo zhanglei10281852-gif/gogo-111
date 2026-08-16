@@ -253,7 +253,7 @@ func (i Inventory) InPlot(id string) []Stem {
 // caller that filters an inventory down to its survivors still needs the inventory it
 // filtered.
 func Filter(stems []Stem, keep func(Stem) bool) []Stem {
-	out := stems[:0]
+	out := make([]Stem, 0, len(stems))
 	for _, stem := range stems {
 		if keep(stem) {
 			out = append(out, stem)
